@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>IDEA Cipher — Kelompok 5</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Syne:wght@400;600;700;800&display=swap"
+      rel="stylesheet"/>
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <div class="badge">Kelompok 5 · Sistem Keamanan 2026</div>
+        <h1>IDEA Cipher</h1>
+        <p class="subtitle">
+          International Data Encryption Algorithm · 128-bit Key · 64-bit Block ·
+          8 Rounds
+        </p>
+      </header>
+
+      <div class="info-strip">
+        <div class="info-card">
+          <div class="label">Key Size</div>
+          <div class="value">128-bit</div>
+        </div>
+        <div class="info-card">
+          <div class="label">Block Size</div>
+          <div class="value">64-bit</div>
+        </div>
+        <div class="info-card">
+          <div class="label">Rounds</div>
+          <div class="value">8 + OT</div>
+        </div>
+      </div>
+
+      <!-- Main panel -->
+      <div class="panel">
+        <div class="panel-header">
+          <div class="dot dot-blue"></div>
+          <span class="panel-title">Enkripsi / Dekripsi</span>
+        </div>
+        <div class="panel-body">
+          <div class="mode-toggle">
+            <button
+              class="mode-btn active"
+              id="btn-enc"
+              onclick="setMode('encrypt')"
+            >
+              🔒 Enkripsi
+            </button>
+            <button class="mode-btn" id="btn-dec" onclick="setMode('decrypt')">
+              🔓 Dekripsi
+            </button>
+          </div>
+
+          <div class="field">
+            <label id="input-label"
+              >Plaintext <span class="label-hint">(teks bebas)</span></label
+            >
+            <textarea
+              id="input-text"
+              placeholder="Masukkan pesan yang ingin dienkripsi..."
+            ></textarea>
+          </div>
+
+          <div class="field">
+            <label
+              >Kunci
+              <span class="label-hint"
+                >(tepat 16 karakter = 128-bit)</span
+              ></label
+            >
+            <div class="key-wrapper">
+              <input
+                type="text"
+                id="key-input"
+                maxlength="16"
+                placeholder="Masukkan 16 karakter kunci..."
+                oninput="updateKeyLen()"
+              />
+              <span class="key-length" id="key-len">0/16</span>
+            </div>
+            <div class="key-actions">
+              <button class="btn-sm" onclick="generateKey()">
+                ⚡ Generate Kunci Acak
+              </button>
+              <button class="btn-sm" onclick="clearAll()">✕ Reset</button>
+            </div>
+          </div>
+
+          <button class="btn-main" id="main-btn" onclick="processIDEA()">
+            🔒 Enkripsi Pesan
+          </button>
+          <div class="error-msg" id="error-msg"></div>
+
+          <div class="field" style="margin-top: 20px">
+            <label id="output-label"
+              >Ciphertext Output <span class="label-hint">(hex)</span></label
+            >
+            <div class="output-box empty" id="output-box">
+              Hasil akan muncul di sini...
+              <button
+                class="copy-btn"
+                onclick="copyOutput()"
+                style="display: none"
+                id="copy-btn"
+              >
+                Copy
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Steps panel -->
+      <div class="panel steps-panel" id="steps-panel">
+        <div class="panel-header">
+          <div class="dot dot-green"></div>
+          <span class="panel-title">Langkah Proses</span>
+        </div>
+        <div class="panel-body" id="steps-body"></div>
+        <div class="panel-body" style="padding-top: 0">
+          <div class="stats-row" id="stats-row"></div>
+        </div>
+      </div>
+
+      <!-- Subkeys panel -->
+      <div class="panel steps-panel" id="subkeys-panel">
+        <div class="panel-header">
+          <div class="dot dot-purple"></div>
+          <span class="panel-title"
+            >52 Subkunci yang Digenerate (Key Expansion)</span
+          >
+        </div>
+        <div class="panel-body">
+          <div class="subkeys-grid" id="subkeys-grid"></div>
+        </div>
+      </div>
+    </div>
+
+    <footer>
+      Irfan Kurniawan · Januar Suyasmin Saputra · Jova Rifana<br>
+      Teknik Informatika · UMRAH · 2026<br>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
